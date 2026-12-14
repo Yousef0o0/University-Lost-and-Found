@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Register | University Lost &amp; Found{% endblock %}
+
+{% block content %}
+<div class="card form-card">
+    <h1 class="card-title">Student Account Registration</h1>
+    <form method="POST" action="{{ url_for('register') }}">
+        <div class="form-group">
+            <label for="full_name">Full Name</label>
+            <input type="text" id="full_name" name="full_name" class="form-control" required placeholder="e.g., Omar Mohamed">
+        </div>
+        <div class="form-group">
+            <label for="student_id">University Student ID</label>
+            <input type="text" id="student_id" name="student_id" class="form-control" required placeholder="e.g., 20230412">
+        </div>
+        <div class="form-group">
+            <label for="email">University Email</label>
+            <input type="email" id="email" name="email" class="form-control" required placeholder="student@university.edu">
+        </div>
+        <div class="form-group">
+            <label for="password">Password (min. 6 characters)</label>
+            <input type="password" id="password" name="password" class="form-control" required minlength="6">
+        </div>
+        <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            <input type="password" id="confirm_password" name="confirm_password" class="form-control" required minlength="6">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+    </form>
+    <p style="margin-top: 1rem; text-align: center; font-size: 0.9rem;">
+        Already have an account? <a href="{{ url_for('login') }}">Log in here</a>.
+    </p>
+</div>
+{% endblock %}

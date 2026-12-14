@@ -1,0 +1,24 @@
+@startuml
+actor Student
+participant ":AuthUI" as UI
+participant ":FlaskApp" as App
+participant ":User" as Model
+database ":SQLiteDB" as DB
+
+Student -> UI : 1: submitRegistration(name, id, email, pwd)
+UI -> App : 1.1: POST /register
+App -> Model : 1.2: register(name, email, id, pwd)
+Model -> DB : 1.3: INSERT INTO users (hashed pwd)
+DB --> Model : 1.4: user_id
+
+Student -> UI : 2: enterCredentials(email, password)
+UI -> App : 2.1: POST /login
+App -> Model : 2.2: authenticate(email, password)
+Model -> DB : 2.3: SELECT * FROM users WHERE email=?
+DB --> Model : 2.4: user record
+alt Valid Credentials
+  App --> Student : 2.5: Redirect to /dashboard
+else Invalid Credentials
+  App --> Student : 2.6: Flash 'Invalid email or password'
+end
+@enduml

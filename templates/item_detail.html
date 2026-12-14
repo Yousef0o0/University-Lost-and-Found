@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ item.item_name }} | University Lost &amp; Found{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Item Details (#{{ item.item_id }})</h1>
+    <a href="{{ url_for('browse_items') }}" class="btn btn-secondary btn-sm">&larr; Back to Items</a>
+</div>
+
+<div class="card">
+    <div class="detail-layout">
+        <div class="detail-img-box">
+            {% if item.image_path %}
+                <img src="{{ url_for('static', filename='uploads/' + item.image_path) }}" alt="{{ item.item_name }}">
+            {% else %}
+                <span>No Image Uploaded</span>
+            {% endif %}
+        </div>
+        <div>
+            <div style="margin-bottom: 0.75rem;">
+                <span class="badge badge-{{ item.report_type|lower }}">{{ item.report_type }}</span>
+                <span class="badge badge-{{ item.status|lower }}">{{ item.status }}</span>
+            </div>
+            <h2 style="color: var(--primary); margin-bottom: 0.75rem;">{{ item.item_name }}</h2>
+            <p style="margin-bottom: 0.5rem;"><strong>Category:</strong> {{ item.category }}</p>
+            <p style="margin-bottom: 0.5rem;"><strong>Location:</strong> {{ item.location }}</p>
+            <p style="margin-bottom: 0.5rem;"><strong>Date:</strong> {{ item.item_date }}</p>
+            <p style="margin-bottom: 0.5rem;"><strong>Reported By:</strong> {{ item.reporter_name }}</p>
+            <p style="margin-top: 1rem; margin-bottom: 1.4rem;">
+                <strong>Description:</strong><br>
+                {{ item.description }}
+            </p>
+
+            {% if item.report_type == 'Found' and item.status == 'Open' %}
+                {% if current_user and current_user.role == 'student' %}
+                    {% if current_user.user_id != item.user_id %}
+                        <a href="{{ url_for('submit_claim', item_id=item.item_id) }}" class="btn btn-primary">Submit Ownership Claim</a>
+                    {% else %}
+                        <div class="alert alert-info" style="margin-bottom: 0;">You reported this found item.</div>
+                    {% endif %}
+                {% elif not current_user %}
+                    <a href="{{ url_for('login') }}" class="btn btn-primary">Login to Claim This Item</a>
+                {% endif %}
+            {% elif item.status == 'Returned' %}
+                <div class="alert alert-success" style="margin-bottom: 0;">This item has been returned to its owner.</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

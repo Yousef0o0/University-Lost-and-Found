@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Login | University Lost &amp; Found{% endblock %}
+
+{% block content %}
+<div class="card form-card">
+    <h1 class="card-title">Sign In to Your Account</h1>
+    <form method="POST" action="{{ url_for('login') }}">
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" class="form-control" required placeholder="you@university.edu">
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+    </form>
+    <p style="margin-top: 1rem; text-align: center; font-size: 0.9rem;">
+        New student? <a href="{{ url_for('register') }}">Register an account</a>.
+    </p>
+    <div style="margin-top: 1.25rem; padding: 0.85rem; background: #f8fafc; border-radius: 8px; font-size: 0.84rem; color: #475569;">
+        <strong>Demo Credentials:</strong><br>
+        Student: <code>student@university.edu</code> / <code>student123</code><br>
+        Admin: <code>admin@university.edu</code> / <code>admin123</code>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | University Lost &amp; Found{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Administrator Dashboard</h1>
+    <div style="display: flex; gap: 0.6rem;">
+        <a href="{{ url_for('admin_manage_items') }}" class="btn btn-primary btn-sm">Manage All Items</a>
+        <a href="{{ url_for('admin_manage_claims') }}" class="btn btn-warning btn-sm">Review Claims ({{ stats.pending_claims }})</a>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.total_items }}</div>
+        <div class="stat-label">Total Items</div>
+    </div>
+    <div class="stat-card lost">
+        <div class="stat-value">{{ stats.lost_items }}</div>
+        <div class="stat-label">Lost Items</div>
+    </div>
+    <div class="stat-card found">
+        <div class="stat-value">{{ stats.found_items }}</div>
+        <div class="stat-label">Found Items</div>
+    </div>
+    <div class="stat-card pending">
+        <div class="stat-value">{{ stats.pending_claims }}</div>
+        <div class="stat-label">Pending Claims</div>
+    </div>
+    <div class="stat-card found">
+        <div class="stat-value">{{ stats.returned_items }}</div>
+        <div class="stat-label">Returned Items</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.total_students }}</div>
+        <div class="stat-label">Registered Students</div>
+    </div>
+</div>
+
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+        <h2 class="card-title" style="margin-bottom: 0;">Pending Claims Requiring Review</h2>
+        <a href="{{ url_for('admin_manage_claims') }}" class="btn btn-secondary btn-sm">View All</a>
+    </div>
+    {% if pending_claims %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Claim ID</th>
+                    <th>Item</th>
+                    <th>Student</th>
+                    <th>Proof</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for claim in pending_claims %}
+                <tr>
+                    <td>#{{ claim.claim_id }}</td>
+                    <td><strong>{{ claim.item_name }}</strong></td>
+                    <td>{{ claim.student_name }} ({{ claim.student_id }})</td>
+                    <td>{{ claim.proof_description[:80] }}{% if claim.proof_description|length > 80 %}...{% endif %}</td>
+                    <td>{{ claim.submission_date[:10] }}</td>
+                    <td><a href="{{ url_for('admin_manage_claims') }}" class="btn btn-primary btn-sm">Review</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p style="color: var(--muted);">No pending claims at the moment.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+        <h2 class="card-title" style="margin-bottom: 0;">Latest Reported Items</h2>
+        <a href="{{ url_for('admin_manage_items') }}" class="btn btn-secondary btn-sm">Manage All</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Item Name</th>
+                    <th>Type</th>
+                    <th>Category</th>
+                    <th>Reported By</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in recent_items %}
+                <tr>
+                    <td>#{{ item.item_id }}</td>
+                    <td><a href="{{ url_for('item_detail', item_id=item.item_id) }}">{{ item.item_name }}</a></td>
+                    <td><span class="badge badge-{{ item.report_type|lower }}">{{ item.report_type }}</span></td>
+                    <td>{{ item.category }}</td>
+                    <td>{{ item.reporter_name }}</td>
+                    <td><span class="badge badge-{{ item.status|lower }}">{{ item.status }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

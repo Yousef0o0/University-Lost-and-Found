@@ -1,0 +1,20 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Temporary Office lock files
+~$*.docx
+~$*.pptx
+~$*.xlsx
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,68 @@
+@startuml
+class User {
+  # user_id : int
+  + full_name : String
+  + email : String
+  - password_hash : String
+  + role : String
+  + created_at : DateTime
+  + register() : int
+  + authenticate(email, pwd) : User
+  + get_by_id(id) : User
+}
+
+class Student {
+  + student_id : String
+  + reportItem() : int
+  + searchItems() : List<Item>
+  + submitClaim() : int
+  + viewMyClaims() : List<Claim>
+}
+
+class Administrator {
+  + reviewItems() : List<Item>
+  + updateItemStatus() : bool
+  + deleteItem() : bool
+  + reviewClaim() : bool
+  + get_statistics() : Dict
+}
+
+class Item {
+  # item_id : int
+  + item_name : String
+  + category : String
+  + description : String
+  + location : String
+  + item_date : Date
+  + image_path : String
+  + report_type : String
+  + status : String
+  # user_id : int
+  + create_report() : int
+  + search(q, cat, type, status) : List
+  + get_by_id(id) : Item
+  + update_status(status) : bool
+  + delete(id) : bool
+}
+
+class Claim {
+  # claim_id : int
+  # item_id : int
+  # user_id : int
+  + proof_description : String
+  + submission_date : DateTime
+  + status : String
+  + admin_notes : String
+  + submit(item_id, user_id, proof) : int
+  + get_by_user(user_id) : List
+  + get_all(status) : List
+  + review(decision, notes) : bool
+}
+
+User <|-- Student
+User <|-- Administrator
+Student "1" -- "0..*" Item : reports
+Student "1" -- "0..*" Claim : submits
+Item "1" -- "0..*" Claim : has claims for
+Administrator "1" -- "0..*" Claim : reviews
+@enduml

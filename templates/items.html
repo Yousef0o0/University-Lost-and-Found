@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Browse Items | University Lost &amp; Found{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Browse Lost &amp; Found Items</h1>
+    {% if current_user and current_user.role == 'student' %}
+        <div style="display: flex; gap: 0.5rem;">
+            <a href="{{ url_for('report_lost') }}" class="btn btn-danger btn-sm">Report Lost</a>
+            <a href="{{ url_for('report_found') }}" class="btn btn-success btn-sm">Report Found</a>
+        </div>
+    {% endif %}
+</div>
+
+<div class="card">
+    <form method="GET" action="{{ url_for('browse_items') }}" class="filter-bar">
+        <div class="form-group" style="margin-bottom: 0;">
+            <label for="q">Search</label>
+            <input type="text" id="q" name="q" class="form-control" value="{{ query }}" placeholder="Keyword, location, description...">
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+            <label for="category">Category</label>
+            <select id="category" name="category" class="form-control">
+                <option value="">All Categories</option>
+                {% for cat in categories %}
+                    <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+            <label for="type">Report Type</label>
+            <select id="type" name="type" class="form-control">
+                <option value="">All Types</option>
+                <option value="Lost" {% if selected_type == 'Lost' %}selected{% endif %}>Lost</option>
+                <option value="Found" {% if selected_type == 'Found' %}selected{% endif %}>Found</option>
+            </select>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+            <label for="status">Status</label>
+            <select id="status" name="status" class="form-control">
+                <option value="">All Statuses</option>
+                {% for st in statuses %}
+                    <option value="{{ st }}" {% if selected_status == st %}selected{% endif %}>{{ st }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div style="display: flex; gap: 0.4rem;">
+            <button type="submit" class="btn btn-primary">Filter</button>
+            <a href="{{ url_for('browse_items') }}" class="btn btn-secondary">Reset</a>
+        </div>
+    </form>
+</div>
+
+{% if items %}
+<div class="items-grid">
+    {% for item in items %}
+    <div class="item-card">
+        <div class="item-card-img">
+            {% if item.image_path %}
+                <img src="{{ url_for('static', filename='uploads/' + item.image_path) }}" alt="{{ item.item_name }}">
+            {% else %}
+                <span>No Image Provided</span>
+            {% endif %}
+        </div>
+        <div class="item-card-body">
+            <div>
+                <span class="badge badge-{{ item.report_type|lower }}">{{ item.report_type }}</span>
+                <span class="badge badge-{{ item.status|lower }}">{{ item.status }}</span>
+            </div>
+            <h3>{{ item.item_name }}</h3>
+            <div class="item-meta">
+                <strong>Category:</strong> {{ item.category }}<br>
+                <strong>Location:</strong> {{ item.location }}<br>
+                <strong>Date:</strong> {{ item.item_date }}
+            </div>
+            <p class="item-desc">{{ item.description[:110] }}{% if item.description|length > 110 %}...{% endif %}</p>
+            <a href="{{ url_for('item_detail', item_id=item.item_id) }}" class="btn btn-primary btn-sm">View Details</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <p style="color: var(--muted);">No items matched your search criteria.</p>
+</div>
+{% endif %}
+{% endblock %}

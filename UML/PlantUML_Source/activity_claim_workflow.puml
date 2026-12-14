@@ -1,0 +1,20 @@
+@startuml
+|Student|
+start
+:Search & Select Found Item;
+:Submit Claim with Proof;
+|System (Flask + SQLite)|
+:Validate & Save Claim (Pending);
+|Administrator|
+:Review Claim & Proof;
+if (Ownership Verified?) then ([Approved])
+  |System (Flask + SQLite)|
+  :Approve Claim & Mark Item as 'Returned';
+else ([Rejected])
+  |System (Flask + SQLite)|
+  :Reject Claim & Save Admin Notes;
+endif
+|Student|
+:View Updated Claim Status;
+stop
+@enduml

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Manage Claims | Admin{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Manage Ownership Claims</h1>
+    <div style="display: flex; gap: 0.5rem;">
+        <a href="{{ url_for('admin_manage_claims') }}" class="btn btn-secondary btn-sm">All</a>
+        <a href="{{ url_for('admin_manage_claims', status='Pending') }}" class="btn btn-warning btn-sm">Pending</a>
+        <a href="{{ url_for('admin_manage_claims', status='Approved') }}" class="btn btn-success btn-sm">Approved</a>
+        <a href="{{ url_for('admin_manage_claims', status='Rejected') }}" class="btn btn-danger btn-sm">Rejected</a>
+    </div>
+</div>
+
+<div class="card">
+    {% if claims %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Claim ID</th>
+                    <th>Item</th>
+                    <th>Student</th>
+                    <th>Ownership Proof</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Review Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for claim in claims %}
+                <tr>
+                    <td>#{{ claim.claim_id }}</td>
+                    <td>
+                        <a href="{{ url_for('item_detail', item_id=claim.item_id) }}"><strong>{{ claim.item_name }}</strong></a><br>
+                        <small style="color: var(--muted);">{{ claim.category }}</small>
+                    </td>
+                    <td>
+                        {{ claim.student_name }}<br>
+                        <small style="color: var(--muted);">ID: {{ claim.student_id or 'N/A' }}</small>
+                    </td>
+                    <td style="max-width: 260px;">{{ claim.proof_description }}</td>
+                    <td>{{ claim.submission_date[:10] }}</td>
+                    <td><span class="badge badge-{{ claim.status|lower }}">{{ claim.status }}</span></td>
+                    <td>
+                        {% if claim.status == 'Pending' %}
+                        <form method="POST" action="{{ url_for('admin_review_claim', claim_id=claim.claim_id) }}" style="display: flex; flex-direction: column; gap: 0.4rem; min-width: 210px;">
+                            <input type="text" name="admin_notes" class="form-control" placeholder="Optional admin note..." style="padding: 0.35rem 0.5rem; font-size: 0.84rem;">
+                            <div style="display: flex; gap: 0.4rem;">
+                                <button type="submit" name="decision" value="Approved" class="btn btn-success btn-sm" style="flex: 1;">Approve</button>
+                                <button type="submit" name="decision" value="Rejected" class="btn btn-danger btn-sm" style="flex: 1;">Reject</button>
+                            </div>
+                        </form>
+                        {% else %}
+                            <small style="color: var(--muted);">{{ claim.admin_notes or 'Reviewed' }}</small>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p style="color: var(--muted);">No claims found for the selected filter.</p>
+    {% endif %}
+</div>
+{% endblock %}

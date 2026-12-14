@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Submit Claim | University Lost &amp; Found{% endblock %}
+
+{% block content %}
+<div class="card form-card">
+    <h1 class="card-title">Submit Ownership Claim</h1>
+    <div style="background: #f8fafc; padding: 0.9rem; border-radius: 8px; margin-bottom: 1.1rem; border: 1px solid var(--border);">
+        <strong>Item:</strong> {{ item.item_name }} (#{{ item.item_id }})<br>
+        <strong>Category:</strong> {{ item.category }} &bull; <strong>Found at:</strong> {{ item.location }}
+    </div>
+    <form method="POST" action="{{ url_for('submit_claim', item_id=item.item_id) }}">
+        <div class="form-group">
+            <label for="proof_description">Ownership Proof / Identifying Details</label>
+            <textarea id="proof_description" name="proof_description" class="form-control" required minlength="10"
+                placeholder="Describe unique identifying marks, contents, serial numbers, or where you lost it so the administrator can verify your ownership..."></textarea>
+        </div>
+        <div style="display: flex; gap: 0.6rem;">
+            <button type="submit" class="btn btn-primary">Submit Claim</button>
+            <a href="{{ url_for('item_detail', item_id=item.item_id) }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

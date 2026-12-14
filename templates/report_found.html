@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Report Found Item | University Lost &amp; Found{% endblock %}
+
+{% block content %}
+<div class="card form-card">
+    <h1 class="card-title">Report a Found Item</h1>
+    <form method="POST" action="{{ url_for('report_found') }}" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="item_name">Item Name</label>
+            <input type="text" id="item_name" name="item_name" class="form-control" required placeholder="e.g., Silver HP Laptop Charger">
+        </div>
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category" class="form-control" required>
+                <option value="">-- Select Category --</option>
+                {% for cat in categories %}
+                    <option value="{{ cat }}">{{ cat }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="location">Location Where Found</label>
+            <input type="text" id="location" name="location" class="form-control" required placeholder="e.g., Computer Science Lab 3">
+        </div>
+        <div class="form-group">
+            <label for="item_date">Date Found</label>
+            <input type="date" id="item_date" name="item_date" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" class="form-control" required placeholder="Describe the found item (avoid sharing private ID numbers)..."></textarea>
+        </div>
+        <div class="form-group">
+            <label for="image">Item Image (Optional)</label>
+            <input type="file" id="image" name="image" class="form-control" accept="image/*">
+        </div>
+        <button type="submit" class="btn btn-success" style="width: 100%;">Submit Found Item Report</button>
+    </form>
+</div>
+{% endblock %}

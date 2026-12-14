@@ -1,0 +1,19 @@
+@startuml
+actor Student
+participant ":BrowseUI" as UI
+participant ":FlaskApp" as App
+participant ":Item" as Model
+database ":SQLiteDB" as DB
+
+Student -> UI : 1: enterSearchAndFilters(q, category, type, status)
+UI -> App : 1.1: GET /items?q=...
+App -> Model : 1.2: search(q, category, type, status)
+Model -> DB : 1.3: SELECT * FROM items WHERE ...
+DB --> Model : 1.4: matching rows
+Model --> App : 1.5: List<Item>
+App --> UI : 1.6: render items.html
+
+Student -> UI : 2: clickViewDetails(item_id)
+UI -> App : 2.1: GET /items/<item_id>
+App -> Model : 2.2: get_by_id(item_id)
+@enduml

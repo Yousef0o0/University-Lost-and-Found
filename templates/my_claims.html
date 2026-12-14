@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}My Claims | University Lost &amp; Found{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>My Submitted Claims</h1>
+    <a href="{{ url_for('browse_items', type='Found') }}" class="btn btn-primary btn-sm">Browse Found Items</a>
+</div>
+
+<div class="card">
+    {% if claims %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Claim ID</th>
+                    <th>Item</th>
+                    <th>Category</th>
+                    <th>Proof Provided</th>
+                    <th>Submitted Date</th>
+                    <th>Claim Status</th>
+                    <th>Admin Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for claim in claims %}
+                <tr>
+                    <td>#{{ claim.claim_id }}</td>
+                    <td><a href="{{ url_for('item_detail', item_id=claim.item_id) }}"><strong>{{ claim.item_name }}</strong></a></td>
+                    <td>{{ claim.category }}</td>
+                    <td>{{ claim.proof_description }}</td>
+                    <td>{{ claim.submission_date[:10] }}</td>
+                    <td><span class="badge badge-{{ claim.status|lower }}">{{ claim.status }}</span></td>
+                    <td>{{ claim.admin_notes or '—' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p style="color: var(--muted);">You have not submitted any ownership claims yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

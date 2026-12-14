@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Home | University Lost &amp; Found{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>University Lost &amp; Found Management System</h1>
+    <p>
+        Lost something on campus or found a fellow student's belonging? Report items, search the campus database,
+        and submit verified ownership claims easily in one organized place.
+    </p>
+    <div class="hero-actions">
+        <a href="{{ url_for('browse_items') }}" class="btn btn-primary">Browse All Items</a>
+        {% if current_user and current_user.role == 'student' %}
+            <a href="{{ url_for('report_lost') }}" class="btn btn-secondary">Report Lost Item</a>
+            <a href="{{ url_for('report_found') }}" class="btn btn-secondary">Report Found Item</a>
+        {% elif not current_user %}
+            <a href="{{ url_for('register') }}" class="btn btn-secondary">Student Registration</a>
+            <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.total_items }}</div>
+        <div class="stat-label">Total Reported Items</div>
+    </div>
+    <div class="stat-card lost">
+        <div class="stat-value">{{ stats.lost_items }}</div>
+        <div class="stat-label">Lost Reports</div>
+    </div>
+    <div class="stat-card found">
+        <div class="stat-value">{{ stats.found_items }}</div>
+        <div class="stat-label">Found Reports</div>
+    </div>
+    <div class="stat-card pending">
+        <div class="stat-value">{{ stats.returned_items }}</div>
+        <div class="stat-label">Items Returned</div>
+    </div>
+</section>
+
+<div class="page-header">
+    <h1>Recent Campus Reports</h1>
+    <a href="{{ url_for('browse_items') }}" class="btn btn-secondary btn-sm">View All &rarr;</a>
+</div>
+
+{% if recent_items %}
+<div class="items-grid">
+    {% for item in recent_items %}
+    <div class="item-card">
+        <div class="item-card-img">
+            {% if item.image_path %}
+                <img src="{{ url_for('static', filename='uploads/' + item.image_path) }}" alt="{{ item.item_name }}">
+            {% else %}
+                <span>No Image Provided</span>
+            {% endif %}
+        </div>
+        <div class="item-card-body">
+            <div>
+                <span class="badge badge-{{ item.report_type|lower }}">{{ item.report_type }}</span>
+                <span class="badge badge-{{ item.status|lower }}">{{ item.status }}</span>
+            </div>
+            <h3>{{ item.item_name }}</h3>
+            <div class="item-meta">
+                <strong>Category:</strong> {{ item.category }}<br>
+                <strong>Location:</strong> {{ item.location }}<br>
+                <strong>Date:</strong> {{ item.item_date }}
+            </div>
+            <p class="item-desc">{{ item.description[:100] }}{% if item.description|length > 100 %}...{% endif %}</p>
+            <a href="{{ url_for('item_detail', item_id=item.item_id) }}" class="btn btn-primary btn-sm">View Details</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <p>No items have been reported yet.</p>
+</div>
+{% endif %}
+{% endblock %}

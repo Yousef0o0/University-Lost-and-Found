@@ -1,0 +1,20 @@
+@startuml
+actor Student
+participant ":ClaimUI" as UI
+participant ":FlaskApp" as App
+participant ":Claim" as Model
+database ":SQLiteDB" as DB
+
+Student -> UI : 1: submitOwnershipProof(item_id, proof)
+UI -> App : 1.1: POST /items/<item_id>/claim
+App -> Model : 1.2: submit(item_id, user_id, proof)
+Model -> DB : 1.3: Verify item Found & Open, no duplicate
+DB --> Model : 1.4: validation status
+alt Eligible & Valid Proof
+  Model -> DB : 1.5: INSERT INTO claims (status='Pending')
+  DB --> Model : 1.6: claim_id
+  App --> Student : 1.7: Redirect to /my-claims
+else Invalid / Duplicate Claim
+  App --> Student : 1.8: Flash error message
+end
+@enduml

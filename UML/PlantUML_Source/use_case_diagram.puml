@@ -1,0 +1,38 @@
+@startuml
+left to right direction
+actor Student
+actor Administrator
+
+rectangle "University Lost & Found Management System" {
+  usecase "Register Account" as UC1
+  usecase "Login / Logout" as UC2
+  usecase "Report Lost Item" as UC3
+  usecase "Report Found Item" as UC4
+  usecase "Search & Filter Items" as UC5
+  usecase "View Item Details" as UC6
+  usecase "Submit Ownership Claim" as UC7
+  usecase "View My Claims Status" as UC8
+  usecase "Review & Manage Items" as UC9
+  usecase "Update Item Status" as UC10
+  usecase "Approve / Reject Claims" as UC11
+  usecase "View System Statistics" as UC12
+}
+
+Student -- UC1
+Student -- UC2
+Student -- UC3
+Student -- UC4
+Student -- UC5
+Student -- UC7
+Student -- UC8
+
+Administrator -- UC2
+Administrator -- UC9
+Administrator -- UC11
+Administrator -- UC12
+
+UC5 <.. UC6 : <<extend>>
+UC9 <.. UC10 : <<extend>>
+UC3 ..> UC2 : <<include>>
+UC7 ..> UC2 : <<include>>
+@enduml
